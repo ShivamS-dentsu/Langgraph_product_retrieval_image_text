@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Ecommerce AI</title>
+</head>
+<body>
+  <h2>Search Products</h2>
+
+  <input id="query" placeholder="e.g. black shirt under 2000" />
+  <button onclick="search()">Search</button>
+
+  <div id="results"></div>
+
+  <script>
+    async function search() {
+      const query = document.getElementById("query").value;
+
+      const res = await fetch("http://127.0.0.1:8000/query", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json"
+        },
+        body: JSON.stringify({ query })
+      });
+
+      const data = await res.json();
+
+      const container = document.getElementById("results");
+      container.innerHTML = "";
+
+      data.products.forEach(p => {
+        container.innerHTML += `
+          <div style="border:1px solid #ccc; margin:10px; padding:10px">
+            <img src="${p.image_url}" width="150"/><br>
+            <b>${p.name}</b><br>
+            ₹${p.price}<br>
+            ${p.color}
+          </div>
+        `;
+      });
+    }
+  </script>
+</body>
+</html>
